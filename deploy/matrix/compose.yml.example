@@ -1,0 +1,62 @@
+name: bechat-private-review
+
+services:
+  postgres:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_root
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C --auth-host=scram-sha-256
+    secrets: [postgres_root, synapse_db]
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ./init-db.sh:/docker-entrypoint-initdb.d/10-bechat.sh:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U postgres -d synapse']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks: [private]
+
+  synapse:
+    image: matrixdotorg/synapse:v1.167.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        chown 991:991 /data
+        gosu 991:991 python -m synapse.app.homeserver --config-path /config/homeserver.yaml --generate-keys
+        exec /start.py run
+    environment:
+      SYNAPSE_CONFIG_PATH: /config/homeserver.yaml
+    ports:
+      # Use the approved WireGuard interface IP instead only for layout A.
+      - '127.0.0.1:8008:8008'
+    volumes:
+      - synapse:/data
+      - type: bind
+        source: ./runtime/homeserver.yaml
+        target: /config/homeserver.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+    restart: unless-stopped
+    networks: [private]
+
+secrets:
+  postgres_root:
+    file: ./runtime/postgres-root.txt
+  synapse_db:
+    file: ./runtime/synapse-db.txt
+
+networks:
+  private:
+    driver: bridge
+
+volumes:
+  database:
+  synapse:

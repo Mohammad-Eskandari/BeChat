@@ -1,0 +1,44 @@
+# Review-only defaults. Choose the server identity before provisioning real users.
+server_name: replace-me.example.invalid
+public_baseurl: 'https://replace-me.example.invalid/'
+report_stats: false
+pid_file: /data/homeserver.pid
+signing_key_path: /data/homeserver.signing.key
+media_store_path: /data/media_store
+
+listeners:
+  - port: 8008
+    type: http
+    tls: false
+    x_forwarded: true
+    bind_addresses: ['0.0.0.0']
+    resources:
+      - names: [client]
+        compress: false
+
+database:
+  name: psycopg2
+  args:
+    database: synapse
+    user: synapse
+    password: REPLACE_WITH_THE_LOCAL_SYNAPSE_DB_SECRET
+    host: postgres
+    cp_min: 1
+    cp_max: 6
+
+enable_registration: false
+allow_guest_access: false
+allow_public_rooms_without_auth: false
+allow_public_rooms_over_federation: false
+allow_profile_lookup_over_federation: false
+require_auth_for_profile_requests: true
+limit_profile_requests_to_users_who_share_rooms: true
+user_directory:
+  enabled: false
+trusted_key_servers: []
+suppress_key_server_warning: true
+federation_domain_whitelist: []
+enable_authenticated_media: true
+url_preview_enabled: false
+max_upload_size: 10M
+# Install and validate the two-seat and one-room policy before opening the proxy.
