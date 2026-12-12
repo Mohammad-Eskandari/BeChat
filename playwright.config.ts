@@ -2,6 +2,13 @@ import { defineConfig, devices } from '@playwright/test'
 
 const port = 4173
 const baseURL = `http://localhost:${port}`
+const pagesURL = 'http://127.0.0.1:4174/BeChat/'
+const pagesSpec = '**/pages.spec.ts'
+const desktop = {
+  ...devices['Desktop Chrome'],
+  channel: process.env.BECHAT_CHROMIUM_CHANNEL,
+}
+const iphone = devices['iPhone 13']
 
 export default defineConfig({
   testDir: './e2e',
@@ -12,16 +19,31 @@ export default defineConfig({
   projects: [
     {
       name: 'desktop-chromium',
-      use: {
-        ...devices['Desktop Chrome'],
-        channel: process.env.BECHAT_CHROMIUM_CHANNEL,
-      },
+      testIgnore: pagesSpec,
+      use: desktop,
     },
-    { name: 'iphone-webkit', use: { ...devices['iPhone 13'] } },
+    { name: 'iphone-webkit', testIgnore: pagesSpec, use: iphone },
+    {
+      name: 'pages-chromium',
+      testMatch: pagesSpec,
+      use: { ...desktop, baseURL: pagesURL },
+    },
+    {
+      name: 'pages-webkit',
+      testMatch: pagesSpec,
+      use: { ...iphone, baseURL: pagesURL },
+    },
   ],
-  webServer: {
-    command: `npm run preview -- --host localhost --port ${port} --strictPort`,
-    url: baseURL,
-    reuseExistingServer: false,
-  },
+  webServer: [
+    {
+      command: `npm run preview -- --host localhost --port ${port} --strictPort`,
+      url: baseURL,
+      reuseExistingServer: false,
+    },
+    {
+      command: 'node e2e/static-server.ts',
+      url: pagesURL,
+      reuseExistingServer: false,
+    },
+  ],
 })

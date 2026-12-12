@@ -1,61 +1,18 @@
-import { readFile } from 'node:fs/promises'
-import { createServer } from 'node:http'
-import type { AddressInfo } from 'node:net'
-import { extname, join } from 'node:path'
 import { expect, test } from '@playwright/test'
-
-const mimeTypes: Record<string, string> = {
-  '.html': 'text/html',
-  '.js': 'text/javascript',
-  '.css': 'text/css',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.webp': 'image/webp',
-  '.webmanifest': 'application/manifest+json',
-  '.woff2': 'font/woff2',
-}
+import { serveStatic } from './static-server'
 
 test('activates a waiting worker and reloads a first-visit session only after confirmation', async ({
   page,
 }) => {
   let revision = 1
-  // An isolated origin serves the production output with a byte change in the worker.
-  const server = createServer(async (request, response) => {
-    const path = new URL(request.url ?? '/', 'http://127.0.0.1').pathname
-    if (
-      !/^\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]*$/.test(path) ||
-      path.includes('..')
-    ) {
-      response.writeHead(404).end()
-      return
-    }
-
-    const file = path === '/' ? 'index.html' : path.slice(1)
-    try {
-      const body = await readFile(join('dist', file))
-      const contentType = mimeTypes[extname(file)] ?? 'application/octet-stream'
-      response.writeHead(200, {
-        'Content-Type': contentType,
-        'Cache-Control': 'no-store',
-      })
-      if (file === 'sw.js')
-        response.end(
-          Buffer.concat([body, Buffer.from(`\n// revision ${revision}\n`)]),
-        )
-      else response.end(body)
-    } catch {
-      response.writeHead(404).end()
-    }
-  })
-
-  await new Promise<void>((resolve, reject) => {
-    server.once('error', reject)
-    server.listen(0, '127.0.0.1', resolve)
+  const server = await serveStatic({
+    directory: 'dist',
+    base: '/',
+    workerRevision: () => revision,
   })
 
   try {
-    const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
-    await page.goto(origin)
+    await page.goto(server.url)
     const note = 'Fictional note before an update.'
     const localMessage = page.getByText(note, { exact: true })
     await expect
@@ -83,6 +40,5 @@ test('activates a waiting worker and reloads a first-visit session only after co
     await expect(localMessage).toHaveCount(0)
   } finally {
     server.close()
-    server.closeAllConnections()
   }
 })

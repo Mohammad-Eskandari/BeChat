@@ -3,8 +3,21 @@ import { registerSW } from 'virtual:pwa-register'
 
 type Status =
   'ready' | 'update' | 'updating' | 'registration-error' | 'update-error' | null
-export const usePwaStatus = create<{ status: Status }>()(() => ({
+type WorkerStatus =
+  | 'development'
+  | 'unsupported'
+  | 'registering'
+  | 'registered'
+  | 'controlled'
+  | 'failed'
+export const usePwaStatus = create<{
+  status: Status
+  worker: WorkerStatus
+  hasUpdate: boolean
+}>()(() => ({
   status: null,
+  worker: import.meta.env.PROD ? 'registering' : 'development',
+  hasUpdate: false,
 }))
 export const dismissPwaStatus = () => usePwaStatus.setState({ status: null })
 const setStatus = (status: Status) => usePwaStatus.setState({ status })
@@ -13,21 +26,43 @@ let registration: ServiceWorkerRegistration | undefined
 let previousController: ServiceWorker | null = null
 
 export function setupPwa() {
-  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
+  if (!import.meta.env.PROD) return
+  if (!('serviceWorker' in navigator)) {
+    usePwaStatus.setState({ worker: 'unsupported' })
+    return
+  }
+  const serviceWorker = navigator.serviceWorker
+  const syncWorker = () => {
+    usePwaStatus.setState({
+      worker: serviceWorker.controller
+        ? 'controlled'
+        : registration
+          ? 'registered'
+          : 'registering',
+      hasUpdate: Boolean(registration?.waiting),
+    })
+  }
+  serviceWorker.addEventListener('controllerchange', syncWorker)
+  syncWorker()
   registerSW({
     immediate: true,
     onOfflineReady: () => setStatus('ready'),
     onNeedRefresh: () => {
       if (usePwaStatus.getState().status === 'updating') return
       previousController = navigator.serviceWorker.controller
-      setStatus('update')
+      usePwaStatus.setState({ status: 'update', hasUpdate: true })
     },
     onRegisteredSW: (_url, workerRegistration) => {
       registration = workerRegistration
+      syncWorker()
     },
     // Reload only after this tab accepts the update and gains a new controller.
     onNeedReload: () => {},
-    onRegisterError: () => setStatus('registration-error'),
+    onRegisterError: () =>
+      usePwaStatus.setState({
+        status: 'registration-error',
+        worker: 'failed',
+      }),
   })
 }
 

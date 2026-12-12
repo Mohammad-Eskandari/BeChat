@@ -407,3 +407,27 @@
     inline-size: 16px;
   }
 }
+.diagnostics-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  border-block-start: 1px solid var(--line);
+  padding-block: var(--s2);
+  font-size: 13px;
+}
+.diagnostics-list dd,
+.diagnostics-note {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.diagnostics-note {
+  font-size: 13px;
+  margin-block: var(--s2) var(--s3);
+}
+.diagnostics-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}

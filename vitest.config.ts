@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
+  define: { __BECHAT_COMMIT__: 'null' },
   plugins: [react()],
   resolve: {
     alias: {

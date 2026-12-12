@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-pages/
+review-artifacts/
 coverage/
 playwright-report/
 test-results/

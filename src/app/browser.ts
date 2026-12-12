@@ -40,6 +40,19 @@ export function useOnline() {
   return useSyncExternalStore(subscribeOnline, () => navigator.onLine)
 }
 
+const standaloneQuery = '(display-mode: standalone)'
+const subscribeStandalone = (callback: () => void) =>
+  subscribeMedia(standaloneQuery, callback)
+
+export function useStandalone() {
+  return useSyncExternalStore(
+    subscribeStandalone,
+    () =>
+      window.matchMedia(standaloneQuery).matches ||
+      (navigator as Navigator & { standalone?: boolean }).standalone === true,
+  )
+}
+
 export function useKeyboardViewport() {
   useEffect(() => {
     const viewport = window.visualViewport
@@ -57,25 +70,31 @@ export function useKeyboardViewport() {
         const keyboardVisible =
           editing &&
           Math.abs(viewport.scale - 1) < 0.01 &&
-          window.innerHeight - viewport.height > 120
+          window.innerHeight - viewport.height >
+            Math.min(120, window.innerHeight * 0.24)
         root.toggleAttribute('data-keyboard', keyboardVisible)
         if (keyboardVisible) {
           root.style.setProperty('--keyboard-height', `${viewport.height}px`)
+          root.style.setProperty('--keyboard-top', `${viewport.offsetTop}px`)
         } else {
           root.style.removeProperty('--keyboard-height')
+          root.style.removeProperty('--keyboard-top')
         }
       })
     }
     viewport.addEventListener('resize', measure)
+    viewport.addEventListener('scroll', measure)
     window.addEventListener('focusin', measure)
     window.addEventListener('focusout', measure)
     return () => {
       cancelAnimationFrame(frame)
       viewport.removeEventListener('resize', measure)
+      viewport.removeEventListener('scroll', measure)
       window.removeEventListener('focusin', measure)
       window.removeEventListener('focusout', measure)
       root.removeAttribute('data-keyboard')
       root.style.removeProperty('--keyboard-height')
+      root.style.removeProperty('--keyboard-top')
     }
   }, [])
 }

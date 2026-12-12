@@ -15,13 +15,13 @@ import type {
 export const demoUser: User = {
   id: 'arman',
   name: { en: 'Arman', fa: 'آرمان' },
-  avatar: '/demo/arman.webp',
+  avatar: appAsset('demo/arman.webp'),
 }
 
 export const demoPartner: PartnerProfile = {
   id: 'laleh',
   name: { en: 'Laleh', fa: 'لاله' },
-  avatar: '/demo/laleh.webp',
+  avatar: appAsset('demo/laleh.webp'),
   demoOnline: true,
 }
 
@@ -133,22 +133,22 @@ export const memories: Memory[] = [
   {
     id: 'coast',
     caption: { en: 'The coast at sunset', fa: 'غروب کنار ساحل' },
-    assetUrl: '/demo/coast.webp',
+    assetUrl: appAsset('demo/coast.webp'),
   },
   {
     id: 'coffee',
     caption: { en: 'Coffee for two', fa: 'قهوه برای دو نفر' },
-    assetUrl: '/demo/coffee.webp',
+    assetUrl: appAsset('demo/coffee.webp'),
   },
   {
     id: 'blossoms',
     caption: { en: 'Our spring walk', fa: 'قدم‌زدن بهاری ما' },
-    assetUrl: '/demo/blossoms.webp',
+    assetUrl: appAsset('demo/blossoms.webp'),
   },
   {
     id: 'mountains',
     caption: { en: 'A morning in the mountains', fa: 'یک صبح در کوهستان' },
-    assetUrl: '/demo/mountains.webp',
+    assetUrl: appAsset('demo/mountains.webp'),
   },
 ]
 
@@ -207,3 +207,4 @@ export const defaultPreferences: UserPreferences = {
   density: 'comfortable',
   reduceMotion: false,
 }
+import { appAsset } from '../deployment'

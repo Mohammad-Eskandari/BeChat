@@ -11,7 +11,7 @@ import { useI18n } from '../../app/i18n'
 import { useSettings } from '../../app/stores'
 import { PageHeading } from '../../ui/primitives'
 import type { Density, Language } from '../../domain/models'
-import { version } from '../../../package.json'
+import { Diagnostics } from './Diagnostics'
 
 const themeOptions = [
   { value: 'light', icon: Sun },
@@ -139,6 +139,7 @@ export function SettingsScreen({ onInstall }: { onInstall(): void }) {
             ))}
           </ul>
         </section>
+        <Diagnostics />
         <footer className="settings-footer">
           <button
             type="button"
@@ -148,9 +149,7 @@ export function SettingsScreen({ onInstall }: { onInstall(): void }) {
             <Smartphone size={17} />
             {t.install}
           </button>
-          <p>
-            {t.demo} · {t.version} <bdi>{version}</bdi>
-          </p>
+          <p>{t.demo}</p>
         </footer>
       </div>
     </div>

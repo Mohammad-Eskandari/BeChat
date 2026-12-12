@@ -31,7 +31,7 @@ test('serves a standalone manifest with valid icons and installation instruction
     ]),
   )
   for (const icon of manifest.icons) {
-    const asset = await request.get(icon.src)
+    const asset = await request.get(new URL(icon.src, page.url()).href)
     expect(asset.ok()).toBe(true)
     expect(asset.headers()['content-type']).toContain('image/png')
     const body = await asset.body()

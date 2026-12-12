@@ -1,5 +1,7 @@
 package-lock.json
 dist/
+dist-pages/
+review-artifacts/
 coverage/
 playwright-report/
 test-results/

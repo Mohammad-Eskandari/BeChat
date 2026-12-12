@@ -38,7 +38,7 @@ function Brand() {
   const { t } = useI18n()
   return (
     <Link to="/chat" className="brand">
-      <img src="/brand.svg" alt="" width="42" height="42" />
+      <img src={appAsset('brand.svg')} alt="" width="42" height="42" />
       <span>
         <strong dir="ltr">
           bechat<span>.</span>
@@ -181,7 +181,7 @@ export function App() {
   if (!ready)
     return (
       <div className="splash" role="status">
-        <img src="/brand.svg" width="72" height="72" alt="BeChat" />
+        <img src={appAsset('brand.svg')} width="72" height="72" alt="BeChat" />
         <span>{t.loading}</span>
       </div>
     )
@@ -261,7 +261,7 @@ export class AppErrorBoundary extends Component<
       document.documentElement.lang === 'fa' ? dictionary.fa : dictionary.en
     return (
       <main className="splash">
-        <img src="/brand.svg" width="64" height="64" alt="BeChat" />
+        <img src={appAsset('brand.svg')} width="64" height="64" alt="BeChat" />
         <h1>{t.unexpectedTitle}</h1>
         <p>{t.unexpectedBody}</p>
         <button
@@ -275,3 +275,4 @@ export class AppErrorBoundary extends Component<
     )
   }
 }
+import { appAsset } from '../deployment'

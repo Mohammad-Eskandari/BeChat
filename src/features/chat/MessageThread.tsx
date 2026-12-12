@@ -28,6 +28,7 @@ export function MessageThread({
 }: ThreadProps) {
   const { t, language, locale } = useI18n()
   const thread = useRef<HTMLDivElement>(null)
+  const followLatest = useRef(true)
   const lastId = messages.at(-1)?.id
   const lastMessageTime = new Intl.DateTimeFormat(locale, {
     hour: 'numeric',
@@ -47,8 +48,19 @@ export function MessageThread({
 
   useLayoutEffect(() => {
     const node = thread.current
+    followLatest.current = true
     if (node) node.scrollTop = node.scrollHeight
   }, [lastId])
+
+  useLayoutEffect(() => {
+    const node = thread.current
+    if (!node || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(() => {
+      if (followLatest.current) node.scrollTop = node.scrollHeight
+    })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <div
@@ -57,6 +69,11 @@ export function MessageThread({
       role="log"
       aria-label={t.chat}
       aria-live="polite"
+      onScroll={(event) => {
+        const node = event.currentTarget
+        followLatest.current =
+          node.scrollHeight - node.clientHeight - node.scrollTop < 32
+      }}
     >
       {messages.length === 0 && (
         <div className="center-state">
