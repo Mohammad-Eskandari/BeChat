@@ -1,0 +1,142 @@
+:root {
+  color-scheme: light;
+  --brand-rose: #a65e86;
+  --brand-lilac: #c5b1e3;
+  --canvas: #fff5f6;
+  --surface: #fffbfc;
+  --paper: #fff;
+  --chat-background: #fcf5f8;
+  --pattern: #e8d8e6;
+  --ink: #211923;
+  --muted: #685969;
+  --accent: #894267;
+  --on-accent: #fff;
+  --accent-hover: #743455;
+  --tint: #f3e5ee;
+  --lilac-soft: #efe7f8;
+  --blush: #f5d7df;
+  --line: #eadde5;
+  --outgoing: #f3dbe7;
+  --online: #41845d;
+  --danger: #9c3451;
+  --overlay: #23152670;
+  --shadow: 0 16px 48px #30202a21;
+  --button-shadow: 0 4px 12px #89426724;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 23px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 32px;
+  --s8: 40px;
+  --control: 44px;
+  --header: 76px;
+  --sidebar: 225px;
+  --context: 300px;
+  --message-gap: var(--s3);
+  --message-padding: 10px;
+  --font-ui:
+    'DM Sans Variable', system-ui, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Noto Color Emoji', sans-serif;
+}
+
+:root:lang(fa) {
+  --font-ui:
+    'Vazirmatn Variable', system-ui, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Noto Color Emoji', sans-serif;
+}
+:root[data-density='compact'] {
+  --message-gap: 6px;
+  --message-padding: 7px;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #241a25;
+  --surface: #241b26;
+  --paper: #302333;
+  --chat-background: #1d1521;
+  --pattern: #37293b;
+  --ink: #fbf0f7;
+  --muted: #cab7c9;
+  --accent: #f0adcf;
+  --accent-hover: #ffd1e7;
+  --on-accent: #311a2c;
+  --tint: #412b42;
+  --lilac-soft: #382944;
+  --blush: #553448;
+  --line: #49364b;
+  --outgoing: #4b2e44;
+  --online: #8ed3a8;
+  --danger: #ffabbc;
+  --overlay: #100d16b8;
+  --shadow: 0 16px 48px #110c15aa;
+  --button-shadow: 0 4px 12px #100d164d;
+}
+
+@theme inline {
+  --font-sans: var(--font-ui);
+  --color-bechat-ink: var(--ink);
+  --color-bechat-muted: var(--muted);
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--canvas);
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+}
+body,
+#root {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+svg {
+  flex-shrink: 0;
+}
+.muted {
+  color: var(--muted);
+}
+
+[data-reduced-motion] *,
+[data-reduced-motion] *::before,
+[data-reduced-motion] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
