@@ -1,5 +1,13 @@
 # Decisions
 
+## Artwork prompt
+
+The built-in image generator produced the source contact sheet. The individual WebP files are in [public/demo](../public/demo).
+
+> Create a 3:2 landscape contact sheet of six separate photographic tiles, EXACT THREE columns and TWO rows, each tile square, no visible gutters, no text, no marks, no border. This will be cropped into six distinct tiny local demo assets for a romantic messaging application. Top left tile: close portrait of a fictional Iranian young adult woman with dark wavy hair, smiling softly, dusty pink garment, centered face against warm blush studio background. Top middle: portrait of a fictional Iranian young adult man with dark slightly curly hair, light stubble, neutral cream shirt, centered face against taupe studio background. Top right: muted peach sunset over the Caspian Sea with small waves seen from a beach, candid travel photo. Bottom left: two cups of coffee on a walnut cafe table with soft light and a dried flower, intimate editorial photography. Bottom middle: plum and lavender blossoms with green leaves in a sunny garden, narrow depth of field. Bottom right: golden-hour mountain scenery with misty pink sky. Warm, soft analog grain, tasteful natural editorial photography, distinct images meet exactly at thirds and half canvas.
+
+## Implementation decisions
+
 | Decision                                                       | Rationale and follow-up                                                                                                                                                                                                                                                                      |
 | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Fictional Laleh and Arman, one conversation                    | Makes the demo concrete without using personal data. Replace fixtures with owner-approved enrollment in a later milestone.                                                                                                                                                                   |
