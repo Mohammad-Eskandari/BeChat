@@ -1,0 +1,73 @@
+const en = {
+  welcome: 'Welcome to BeChat',
+  welcomeBody: 'Preview how the two of you could sign in to your shared space.',
+  openSignIn: 'Open demo sign-in',
+  notice: 'This preview uses fictional accounts. It accepts no credentials.',
+  back: 'Back to settings',
+  signIn: 'Demo sign-in',
+  signInBody: 'Choose a fictional identity and a result to preview.',
+  identity: 'Fictional identity',
+  password: 'Sample password',
+  hiddenPassword: 'Sample password is hidden',
+  showPassword: 'Show sample password',
+  hidePassword: 'Hide sample password',
+  scenario: 'Demo result',
+  success: 'Successful sign-in',
+  error: 'Authentication error',
+  unauthorized: 'Unauthorized access',
+  submit: 'Sign in with demo account',
+  loading: 'Simulating sign-in…',
+  signedIn: 'Demo session active',
+  sessionBody: 'Signed in for this preview only.',
+  signInError: 'Demo sign-in failed',
+  signInErrorBody:
+    'This is a simulated authentication error. You can try the demo again.',
+  unauthorizedBody:
+    'This scenario shows how a session without access would be handled.',
+  expired: 'Demo session expired',
+  expiredBody: 'Sign in again to continue the preview.',
+  tryAgain: 'Back to demo sign-in',
+  expire: 'Simulate session expiry',
+  logout: 'Log out of demo',
+  logoutTitle: 'Log out of the demo?',
+  logoutBody: 'Confirm to end the current preview session.',
+} as const
+
+const fa: Record<keyof typeof en, string> = {
+  welcome: 'به بی‌چت خوش آمدید',
+  welcomeBody:
+    'با نمونهٔ ورود، ببینید چطور هر دو می‌توانید وارد فضای مشترکتان شوید.',
+  openSignIn: 'باز کردن ورود آزمایشی',
+  notice:
+    'این پیش‌نمایش از حساب‌های خیالی استفاده می‌کند و اطلاعات ورود نمی‌پذیرد.',
+  back: 'بازگشت به تنظیمات',
+  signIn: 'ورود آزمایشی',
+  signInBody: 'یک هویت خیالی و نتیجهٔ آزمایشی انتخاب کنید.',
+  identity: 'هویت خیالی',
+  password: 'رمز نمونه',
+  hiddenPassword: 'رمز نمونه پنهان است',
+  showPassword: 'نمایش رمز نمونه',
+  hidePassword: 'پنهان کردن رمز نمونه',
+  scenario: 'نتیجهٔ آزمایشی',
+  success: 'ورود موفق',
+  error: 'خطای ورود',
+  unauthorized: 'دسترسی غیرمجاز',
+  submit: 'ورود با حساب آزمایشی',
+  loading: 'در حال شبیه‌سازی ورود…',
+  signedIn: 'نشست آزمایشی فعال است',
+  sessionBody: 'ورود فقط برای این پیش‌نمایش انجام شد.',
+  signInError: 'ورود آزمایشی ناموفق بود',
+  signInErrorBody:
+    'این یک خطای شبیه‌سازی‌شده است. می‌توانید دوباره امتحان کنید.',
+  unauthorizedBody:
+    'این حالت نشان می‌دهد با نشستی که مجوز دسترسی ندارد چگونه برخورد می‌شود.',
+  expired: 'نشست آزمایشی منقضی شد',
+  expiredBody: 'برای ادامهٔ پیش‌نمایش دوباره وارد شوید.',
+  tryAgain: 'بازگشت به ورود آزمایشی',
+  expire: 'شبیه‌سازی انقضای نشست',
+  logout: 'خروج از نمونه',
+  logoutTitle: 'از نمونه خارج می‌شوید؟',
+  logoutBody: 'برای پایان نشست پیش‌نمایش، خروج را تأیید کنید.',
+}
+
+export const authDemoCopy = { en, fa }

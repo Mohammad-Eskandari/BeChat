@@ -95,7 +95,7 @@ export default defineConfig(({ mode }) => {
           navigateFallback: 'index.html',
           navigateFallbackAllowlist: pages
             ? [/^\/BeChat\/(?:\?.*)?$/]
-            : [/^\/(?:chat|universe|calls|settings)?\/?(?:\?.*)?$/],
+            : [/^\/(?:chat|universe|calls|settings|auth-demo)?\/?(?:\?.*)?$/],
           cleanupOutdatedCaches: true,
         },
       }),

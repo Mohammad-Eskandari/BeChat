@@ -14,6 +14,8 @@ import { ChatScreen } from '../features/chat/ChatScreen'
 import { UniverseScreen } from '../features/universe/UniverseScreen'
 import { CallsScreen } from '../features/calls/CallsScreen'
 import { SettingsScreen } from '../features/settings/SettingsScreen'
+import { AuthDemoScreen } from '../features/auth-demo/AuthDemoScreen'
+import { appAsset } from '../deployment'
 import { Avatar, Modal } from '../ui/primitives'
 import { demoUser } from '../data/fixtures'
 import { dictionary, useI18n } from './i18n'
@@ -232,6 +234,7 @@ export function App() {
             <Route path="/chat" element={<ChatScreen />} />
             <Route path="/universe" element={<UniverseScreen />} />
             <Route path="/calls" element={<CallsScreen />} />
+            <Route path="/auth-demo" element={<AuthDemoScreen />} />
             <Route
               path="/settings"
               element={<SettingsScreen onInstall={openInstallation} />}
@@ -275,4 +278,3 @@ export class AppErrorBoundary extends Component<
     )
   }
 }
-import { appAsset } from '../deployment'

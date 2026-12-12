@@ -7,6 +7,7 @@ import {
   Smartphone,
   Sun,
 } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { useI18n } from '../../app/i18n'
 import { useSettings } from '../../app/stores'
 import { PageHeading } from '../../ui/primitives'
@@ -138,6 +139,13 @@ export function SettingsScreen({ onInstall }: { onInstall(): void }) {
               </li>
             ))}
           </ul>
+          <Link
+            to="/auth-demo"
+            className="button button--secondary auth-demo-link"
+          >
+            <KeyRound size={17} />
+            {t.authDemo}
+          </Link>
         </section>
         <Diagnostics />
         <footer className="settings-footer">

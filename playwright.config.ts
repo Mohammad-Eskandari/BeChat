@@ -25,12 +25,12 @@ export default defineConfig({
     { name: 'iphone-webkit', testIgnore: pagesSpec, use: iphone },
     {
       name: 'pages-chromium',
-      testMatch: pagesSpec,
+      testMatch: [pagesSpec, '**/auth-demo.spec.ts'],
       use: { ...desktop, baseURL: pagesURL },
     },
     {
       name: 'pages-webkit',
-      testMatch: pagesSpec,
+      testMatch: [pagesSpec, '**/auth-demo.spec.ts'],
       use: { ...iphone, baseURL: pagesURL },
     },
   ],
