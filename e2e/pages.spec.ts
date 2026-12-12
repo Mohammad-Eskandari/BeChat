@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { version } from '../package.json'
+import packageInfo from '../package.json' with { type: 'json' }
 import { serveStatic } from './static-server'
 
 test('serves direct fragment routes and all PWA resources within the project path', async ({
@@ -79,7 +79,9 @@ test('checks the actual host independently of browser hints and reopens offline'
   try {
     await page.goto(settings)
     const diagnostics = page.getByRole('region', { name: 'Diagnostics' })
-    await expect(diagnostics.getByText(version, { exact: true })).toBeVisible()
+    await expect(
+      diagnostics.getByText(packageInfo.version, { exact: true }),
+    ).toBeVisible()
     await expect(diagnostics.locator('bdi[title]')).toHaveAttribute(
       'title',
       /^[a-f0-9]{40}$/,
