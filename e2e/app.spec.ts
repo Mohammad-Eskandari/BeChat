@@ -103,6 +103,13 @@ test('navigates, persists preferences and mirrors layout for Persian', async ({
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await page
     .getByRole('navigation')
+    .getByRole('link', { name: 'دنیای ما' })
+    .click()
+  await expect(
+    page.getByRole('heading', { name: /Demo name/, level: 2 }),
+  ).toBeVisible()
+  await page
+    .getByRole('navigation')
     .getByRole('link', { name: 'گفت‌وگو' })
     .click()
   const partner = page.getByRole('heading', { name: 'لاله', level: 1 })

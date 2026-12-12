@@ -17,7 +17,12 @@ import { importantDates, memories, mood } from '../../data/fixtures'
 import { isDateKey } from '../../domain/dates'
 import type { Memory } from '../../domain/models'
 import { Modal, PageHeading } from '../../ui/primitives'
-import { Couple, MeetingCount, useRelationshipCounts } from './Overview'
+import {
+  Couple,
+  CoupleNames,
+  MeetingCount,
+  useRelationshipCounts,
+} from './Overview'
 
 const dateOnly = (value: string, locale: string) =>
   new Intl.DateTimeFormat(locale, {
@@ -178,7 +183,9 @@ export function UniverseScreen() {
           <section className="universe-hero">
             <Couple size="large" />
             <div>
-              <h2>{t.ourStory}</h2>
+              <h2>
+                <CoupleNames />
+              </h2>
               <p>
                 <strong>
                   {new Intl.NumberFormat(locale).format(together)}

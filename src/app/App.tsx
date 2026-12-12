@@ -214,7 +214,9 @@ export function App() {
               <Avatar src={demoUser.avatar} />
               <span>
                 <strong>
-                  <bdi>{preferences.nickname || demoUser.name[language]}</bdi>
+                  <bdi>
+                    {preferences.nickname.trim() || demoUser.name[language]}
+                  </bdi>
                 </strong>
                 <small>
                   <bdi>BeChat · v{version}</bdi>

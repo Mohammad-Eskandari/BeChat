@@ -49,9 +49,20 @@ export function MeetingCount() {
   return `${new Intl.NumberFormat(locale).format(untilMeeting)} ${t.days}`
 }
 
+export function CoupleNames() {
+  const { t, language } = useI18n()
+  const nickname = useSettings((state) => state.preferences.nickname)
+  return (
+    <>
+      <bdi>{nickname.trim() || demoUser.name[language]}</bdi>
+      {t.namesJoin}
+      {demoPartner.name[language]}
+    </>
+  )
+}
+
 export function ChatOverview() {
   const { t, language, locale } = useI18n()
-  const nickname = useSettings((state) => state.preferences.nickname)
   const { together } = useRelationshipCounts()
   return (
     <aside className="chat-overview" aria-label={t.universe}>
@@ -62,9 +73,7 @@ export function ChatOverview() {
       <section className="together-card">
         <Couple size="large" />
         <h3>
-          <bdi>{nickname || demoUser.name[language]}</bdi>
-          {t.namesJoin}
-          {demoPartner.name[language]}
+          <CoupleNames />
         </h3>
         <div className="together-days">
           <strong>{new Intl.NumberFormat(locale).format(together)}</strong>

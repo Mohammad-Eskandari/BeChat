@@ -59,6 +59,7 @@
 .universe-hero h2 {
   font-size: 24px;
   font-weight: 780;
+  overflow-wrap: anywhere;
 }
 .universe-hero p {
   color: var(--muted);
