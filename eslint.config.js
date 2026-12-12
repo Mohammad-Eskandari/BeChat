@@ -13,10 +13,15 @@ export default tseslint.config(
       'coverage',
       'playwright-report',
       'test-results',
+      'tools/cloudflare-poc/.wrangler/',
     ],
   },
   js.configs.recommended,
   tseslint.configs.recommended,
+  {
+    files: ['tools/cloudflare-poc/**/*.mjs'],
+    languageOptions: { globals: { ...globals.node } },
+  },
   {
     files: ['src/**/*.{ts,tsx}'],
     languageOptions: { globals: { ...globals.browser } },
