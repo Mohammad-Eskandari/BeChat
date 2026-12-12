@@ -26,6 +26,12 @@ Vitest covers routes, theme and language switching, calendar calculations, repos
 
 After publication, verify the HTTPS response, fragment routes and refresh, icons and worker scope, Settings version and commit, same-origin probe, and offline reopening from a cold browser tab after warming the cache. Record the test network and engine. Test updates across actual hosted revisions separately.
 
+## Preparation checks on develop
+
+Open Settings → Authentication demo, or use `/auth-demo` in the root build and `/BeChat/#/auth-demo` in the Pages fixture. This screen uses fictional selections without editable credentials. Unit tests cover visibility, loading, authentication failure, and unauthorized access. The browser matrix verifies simulated sign-in, session expiry, logout cancel/confirmation, route reload and state reset, continued access to fictional chat, and dark Persian RTL offline reopening on both build targets.
+
+The backend checker is a development-only entry with an empty approval registry. Its tests use synthetic adapters and replace fetch locally to verify a fixed no-credentials request, bounded timing, error classification, and an independent reconnect run. Use the [checker procedure](BACKEND_QUALIFICATION.md#isolated-checker-contract) only for owner-approved eligible origins.
+
 ## Physical device checks
 
-Playwright checks browser rendering and behavior in emulation. Installation, the real keyboard, standalone behavior, and the intended Iranian networks require the owner to complete the [physical iPhone checklist](IPHONE_TESTING.md) on both devices. [Playwright browser coverage](https://playwright.dev/docs/browsers)
+The owner reported **22/22 passes** for the listed frontend checks on v0.1.1 across both physical iPhones. Playwright coverage is separate. Cross-version updates, backend eligibility and backend connectivity remain unverified. [Physical iPhone evidence](IPHONE_TESTING.md) · [Playwright browser coverage](https://playwright.dev/docs/browsers)

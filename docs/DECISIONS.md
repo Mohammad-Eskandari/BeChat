@@ -8,6 +8,14 @@ The built-in image generator produced the source contact sheet. The individual W
 
 ## Implementation decisions
 
+### v0.2.0 preparation
+
+- Accept the owner-reported 22/22 frontend passes across both iPhones for the tested v0.1.1 conditions. Track real backend connectivity, provider eligibility, and cross-version PWA updates independently.
+- Keep the public GitHub Pages build on v0.1.1. Add a route-local, fictional auth preview on develop with no editable credential fields. Keep design, data, and transport separate from any production identity system.
+- Keep the synthetic checker outside published builds with no preapproved targets. Review an existing owner-operated host first. Retain Cloudflare Workers Free and D1 as a conditional, text-only hosted alternative.
+- Prefer passkey-based enrollment and server-revocable sessions with two immutable authorization seats. Choose the auth library and RP origin after the host is qualified.
+- Evaluate Matrix as a coherent browser E2EE stack for a later isolated trial. Preserve the provider-neutral policy and datastore design until the stack is approved. Keep real messaging disabled.
+
 ### v0.1.1
 
 - GitHub Pages hosts the public fictional prototype on the existing repository. Provider eligibility and physical accessibility remain separate checks.

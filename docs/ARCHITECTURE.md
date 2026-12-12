@@ -19,3 +19,9 @@ React renders a Vite-built SPA with strict TypeScript. React Router provides fou
 The generated Workbox service worker precaches static build files and bundled fixtures. A narrow navigation allowlist gives the app a cached shell. Pages requests use the scoped entry point and the root build permits its known route paths. The app prompts before activating a waiting update. The Settings connection probe stays outside the precache. Future application APIs use distinct URL paths and require an explicit caching design.
 
 Future remote adapters will need asynchronous operations, authenticated identities, retry semantics, idempotency, and reconciliation. TanStack Query is deferred until there is server state. Supabase, Cloudflare Pages, push, and WebRTC remain provisional.
+
+## v0.2.0 preparation on develop
+
+`src/features/auth-demo/` owns a route-local fictional flow. It only uses stock identities and a display-only sample password. It does not create sessions for the other four sections. The route can reopen from the existing PWA shell. The public deployment still runs the tagged v0.1.1 build.
+
+`tools/backend-check/` is a separate development HTML entry that neither production build includes. The transport interface supports a fixed HTTPS marker and optional bounded WebSocket echo for reviewed origins. Approval remains empty and network actions require an owner click. Production plans are kept separately in the [authentication design](AUTHENTICATION.md), [logical schema](DATABASE_SCHEMA.md), [encryption plan](SECURITY.md#e2ee-design-and-implementation-candidates), and [provider evidence](BACKEND_QUALIFICATION.md).

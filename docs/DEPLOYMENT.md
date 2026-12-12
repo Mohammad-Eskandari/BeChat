@@ -33,3 +33,5 @@ Open the displayed loopback URL. The static server deliberately leaves unknown s
 3. For the first Pages release, v0.1.0 is a root-only build. If the hosted prototype must be withdrawn, an admin can unpublish Pages in **Settings → Pages**. For a live correction, release a new stable patch containing the fix or revert. Keep the existing branches and tags for traceability.
 
 GitHub Pages hosts a static public demo. Account, authorization, media, and backend endpoints require separate qualification. [Backend qualification](BACKEND_QUALIFICATION.md) · [Physical iPhone checklist](IPHONE_TESTING.md)
+
+The owner reported that v0.1.1 passed the listed frontend checks on both physical iPhones over the tested Iranian connections. That evidence covers the Pages deployment only. The backend checker in `tools/backend-check/` is a separate development entry and is excluded from the Pages artifact.
