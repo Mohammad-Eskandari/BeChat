@@ -14,12 +14,13 @@ export default tseslint.config(
       'playwright-report',
       'test-results',
       'tools/cloudflare-poc/.wrangler/',
+      'tools/matrix-poc/.local/',
     ],
   },
   js.configs.recommended,
   tseslint.configs.recommended,
   {
-    files: ['tools/cloudflare-poc/**/*.mjs'],
+    files: ['tools/{cloudflare-poc,matrix-poc}/**/*.mjs'],
     languageOptions: { globals: { ...globals.node } },
   },
   {

@@ -1,0 +1,11 @@
+# Synthetic-only virtual host. Use a distinct approved host without application cookies.
+server {
+    listen 443 ssl;
+    server_name qualifier.example.invalid;
+    ssl_certificate /etc/bechat/qualification-tls/fullchain.pem;
+    ssl_certificate_key /etc/bechat/qualification-tls/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    include /etc/nginx/bechat/qualification-location.conf;
+    location / { return 404; }
+}

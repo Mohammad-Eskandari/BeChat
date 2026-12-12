@@ -1,0 +1,24 @@
+{
+  "name": "bechat-matrix-poc",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.0.0"
+  },
+  "scripts": {
+    "prepare:local": "node scripts/stack.mjs prepare",
+    "up": "node scripts/stack.mjs up",
+    "down": "node scripts/stack.mjs down",
+    "test": "node --test test/matrix.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "matrix-js-sdk": "45.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "playwright": "1.66.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.2"
+  }
+}

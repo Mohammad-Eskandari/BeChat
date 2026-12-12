@@ -1,0 +1,47 @@
+name: bechat-matrix-poc
+
+services:
+  postgres:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_DB: synapse
+      POSTGRES_USER: synapse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run npm run prepare:local}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U synapse -d synapse']
+      interval: 3s
+      timeout: 3s
+      retries: 25
+    volumes:
+      - database:/var/lib/postgresql/data
+    networks: [lab]
+
+  synapse:
+    image: matrixdotorg/synapse:v1.167.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SYNAPSE_CONFIG_PATH: /lab/homeserver.json
+    ports:
+      - '127.0.0.1:8418:8008'
+    volumes:
+      - synapse:/data
+      - type: bind
+        source: ./.local/homeserver.json
+        target: /lab/homeserver.json
+        read_only: true
+      - type: bind
+        source: ./.local/log.json
+        target: /lab/log.json
+        read_only: true
+    networks: [lab]
+
+networks:
+  lab:
+    driver: bridge
+
+volumes:
+  database:
+  synapse:
