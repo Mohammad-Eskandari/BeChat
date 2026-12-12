@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1
+
+- Added a GitHub Pages build under `/BeChat/` with static-host fragment routes and correctly scoped manifest, assets, worker, offline routes, and update flow.
+- Added release-only deployment with build, test, and artifact verification, plus documented manual deployment and rollback.
+- Added Settings diagnostics for build, display mode, browser hint, worker and update state, and an uncached same-origin server check.
+- Improved short landscape layout, safe-area padding, and composer behavior during viewport changes. Added hosted-path and mobile regression coverage.
+- Added the physical iPhone checklist and backend provider comparison. Both physical devices and their intended networks remain pending.
+
 ## 0.1.0
 
 ### Added

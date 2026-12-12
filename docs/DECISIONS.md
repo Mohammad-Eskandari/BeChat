@@ -8,6 +8,16 @@ The built-in image generator produced the source contact sheet. The individual W
 
 ## Implementation decisions
 
+### v0.1.1
+
+- GitHub Pages hosts the public fictional prototype on the existing repository. Provider eligibility and physical accessibility remain separate checks.
+- The Pages build uses a fragment router under `/BeChat/`. The root build keeps normal routes. This meets Pages’ static routing contract without custom 404 scripting or an SPA rewrite.
+- The connection probe runs on request against an uncached public file and sends no application data. Browser hints and display mode are shown separately. The displayed commit is the Git checkout revision, and the release workflow builds from a clean tagged tree.
+- A stable release on main triggers deployment after verification. Manual rollback selects a prior published Pages-capable tag and rebuilds it with the same checks.
+- Physical installation and Iranian connectivity are owner validation gates for v0.2.0. The backend remains provider-neutral pending eligibility and network evidence.
+
+### v0.1.0
+
 | Decision                                                       | Rationale and follow-up                                                                                                                                                                                                                                                                      |
 | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Fictional Laleh and Arman, one conversation                    | Makes the demo concrete without using personal data. Replace fixtures with owner-approved enrollment in a later milestone.                                                                                                                                                                   |

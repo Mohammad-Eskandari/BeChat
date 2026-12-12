@@ -1,6 +1,6 @@
 # Architecture
 
-React renders a Vite-built SPA with strict TypeScript. React Router provides four normal URL routes and a recovery screen for unknown routes. Zustand binds UI to local state. Tailwind supplies reset and utility support alongside CSS design tokens and component styles. Lucide provides icons, and Motion's mini entry point powers the opt-in heartbeat animation.
+React renders a Vite-built SPA with strict TypeScript. React Router provides four routes and a recovery screen for unknown routes. The root build uses normal URL paths. The GitHub Pages build uses fragment routes under the repository path. Zustand binds UI to local state. Tailwind supplies reset and utility support alongside CSS design tokens and component styles. Lucide provides icons, and Motion's mini entry point powers the opt-in heartbeat animation.
 
 | Path                        | Responsibility                                                                     |
 | --------------------------- | ---------------------------------------------------------------------------------- |
@@ -16,6 +16,6 @@ React renders a Vite-built SPA with strict TypeScript. React Router provides fou
 
 `SettingsRepository` stores a single validated preferences and relationship-date record in IndexedDB. The app awaits hydration before rendering the main screen. Save transactions are serialized within a tab and failures surface in the UI. Each tab keeps its own in-memory view. A later write from a different tab can overwrite the record. Browser storage clearing or eviction can reset it.
 
-The generated Workbox service worker precaches static build files and bundled fixtures. A narrow navigation allowlist gives the four routes a cached shell. The app prompts before activating a waiting update. Future application APIs use distinct URL paths and require an explicit caching design.
+The generated Workbox service worker precaches static build files and bundled fixtures. A narrow navigation allowlist gives the app a cached shell. Pages requests use the scoped entry point and the root build permits its known route paths. The app prompts before activating a waiting update. The Settings connection probe stays outside the precache. Future application APIs use distinct URL paths and require an explicit caching design.
 
 Future remote adapters will need asynchronous operations, authenticated identities, retry semantics, idempotency, and reconciliation. TanStack Query is deferred until there is server state. Supabase, Cloudflare Pages, push, and WebRTC remain provisional.
