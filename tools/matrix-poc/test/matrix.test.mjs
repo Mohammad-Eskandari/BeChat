@@ -340,6 +340,7 @@ test(
           type: 'm.room.message',
           body: lines.a,
           failed: false,
+          reason: null,
         })
       },
     )
@@ -351,6 +352,12 @@ test(
           token: sessionA.access_token,
         })
         assert.equal(original.status, 200)
+        const known = await restored.call('decryptFetched', room, first)
+        assert.equal(
+          known.body,
+          lines.a,
+          'Replay requires the same device to have successfully decrypted the original',
+        )
         const { content } = await original.json()
         const response = await request(
           `${roomApi}/send/m.room.encrypted/new-replay-transaction`,
@@ -365,6 +372,7 @@ test(
         assert.notEqual(replayed, first)
         const result = await restored.call('decryptFetched', room, replayed)
         assert.equal(result.failed, true)
+        assert.equal(result.reason, 'UNKNOWN_ERROR')
         assert.notEqual(result.body, lines.a)
       },
     )
@@ -391,12 +399,34 @@ test(
           (await devices.json()).devices.map(({ device_id }) => device_id),
           [replacement.device_id],
         )
-        await b.call('stop')
+        await a.call(
+          'rotateAfterRevocation',
+          room,
+          sessionB.user_id,
+          sessionB.device_id,
+          replacement.device_id,
+        )
         afterRevocation = await a.call('send', room, lines.revoked)
         assert.equal(
           await restored.call('receive', room, afterRevocation),
           lines.revoked,
         )
+        const original = await request(eventPath(first), {
+          token: sessionA.access_token,
+        })
+        assert.equal(original.status, 200)
+        assert.equal(
+          (await b.call('decryptWire', await original.json())).body,
+          lines.a,
+        )
+        const rotated = await request(eventPath(afterRevocation), {
+          token: sessionA.access_token,
+        })
+        assert.equal(rotated.status, 200)
+        const denied = await b.call('decryptWire', await rotated.json())
+        assert.equal(denied.failed, true)
+        assert.notEqual(denied.body, lines.revoked)
+        await b.call('stop')
       },
     )
 

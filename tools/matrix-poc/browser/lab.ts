@@ -7,7 +7,7 @@ import {
   SyncState,
   Visibility,
 } from 'matrix-js-sdk'
-import type { LoginResponse, MatrixClient } from 'matrix-js-sdk'
+import type { IEvent, LoginResponse, MatrixClient } from 'matrix-js-sdk'
 import {
   CryptoEvent,
   OnlySignedDevicesIsolationMode,
@@ -130,6 +130,17 @@ async function start(session: Session, restoredKey?: number[]) {
   })
 }
 
+async function decryptWire(event: Partial<IEvent>) {
+  const mapped = current().getEventMapper({ preventReEmit: true })(event)
+  await current().decryptEventIfNeeded(mapped)
+  return {
+    type: mapped.getType(),
+    body: mapped.getContent().body as unknown,
+    failed: mapped.isDecryptionFailure(),
+    reason: mapped.decryptionFailureReason,
+  }
+}
+
 const lab = {
   async login(
     seat: Seat,
@@ -177,9 +188,14 @@ const lab = {
     return [...key]
   },
   async restoreBackup() {
-    await cryptoApi().bootstrapCrossSigning({})
-    await cryptoApi().loadSessionBackupPrivateKeyFromSecretStorage()
-    return cryptoApi().restoreKeyBackup()
+    const api = cryptoApi()
+    await eventually('existing Matrix cross-signing identity', async () => {
+      await api.userHasCrossSigningKeys(current().getSafeUserId(), true)
+      if ((await api.getCrossSigningStatus()).publicKeysOnDevice) return true
+    })
+    await api.bootstrapCrossSigning({})
+    await api.loadSessionBackupPrivateKeyFromSecretStorage()
+    return api.restoreKeyBackup()
   },
   async createRoom(partner: string) {
     const result = await current().createRoom({
@@ -283,14 +299,26 @@ const lab = {
     })
   },
   async decryptFetched(roomId: string, eventId: string) {
-    const event = await current().fetchRoomEvent(roomId, eventId)
-    const mapped = current().getEventMapper({ preventReEmit: true })(event)
-    await current().decryptEventIfNeeded(mapped)
-    return {
-      type: mapped.getType(),
-      body: mapped.getContent().body as unknown,
-      failed: mapped.isDecryptionFailure(),
-    }
+    return decryptWire(await current().fetchRoomEvent(roomId, eventId))
+  },
+  decryptWire,
+  async rotateAfterRevocation(
+    roomId: string,
+    userId: string,
+    removed: string,
+    replacement: string,
+  ) {
+    const api = cryptoApi()
+    await eventually('updated peer device list after revocation', async () => {
+      const devices = (await api.getUserDeviceInfo([userId])).get(userId)
+      if (!devices || devices.has(removed) || !devices.has(replacement)) return
+      if (
+        (await api.getDeviceVerificationStatus(userId, replacement))
+          ?.signedByOwner
+      )
+        return true
+    })
+    await api.forceDiscardSession(roomId)
   },
   async checkNetwork() {
     const response = await fetch('/_matrix/client/versions', {
