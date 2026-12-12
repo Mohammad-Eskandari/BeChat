@@ -1,20 +1,18 @@
 import assert from 'node:assert/strict'
 import { createHmac, randomBytes } from 'node:crypto'
-import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
-import { compose, prepare } from '../scripts/stack.mjs'
+import { compose, prepare, startStack } from '../scripts/stack.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const synapse = 'http://127.0.0.1:8418'
 const clientApi = '/_matrix/client/v3'
 const seats = ['bechat_a', 'bechat_b']
 const testProject = `bechat-matrix-test-${randomBytes(6).toString('hex')}`
-const nativeAudit = process.env.BECHAT_MATRIX_NATIVE_AUDIT
 
 const lines = {
   a: 'MATRIX_LAB_A_TO_B',
@@ -93,37 +91,26 @@ function auditRows() {
     'rooms', (SELECT count(*) FROM rooms),
     'events', (SELECT json_agg(json::json) FROM event_json)
   );`
-  if (!nativeAudit) {
-    return JSON.parse(
-      compose(
-        [
-          'exec',
-          '-T',
-          'postgres',
-          'psql',
-          '-XAt',
-          '-U',
-          'synapse',
-          '-d',
-          'synapse',
-          '-v',
-          'ON_ERROR_STOP=1',
-          '-c',
-          sql,
-        ],
-        { capture: true, project: testProject },
-      ),
-    )
-  }
-  // Optional local WSL fallback. The wrapper receives SQL on stdin and must print psql's JSON only.
-  const result = spawnSync('wsl.exe', ['--', 'bash', nativeAudit], {
-    input: sql,
-    encoding: 'utf8',
-    timeout: 15_000,
-  })
-  if (result.error) throw result.error
-  assert.equal(result.status, 0, result.stderr)
-  return JSON.parse(result.stdout)
+  return JSON.parse(
+    compose(
+      [
+        'exec',
+        '-T',
+        'postgres',
+        'psql',
+        '-XAt',
+        '-U',
+        'synapse',
+        '-d',
+        'synapse',
+        '-v',
+        'ON_ERROR_STOP=1',
+        '-c',
+        sql,
+      ],
+      { capture: true, project: testProject },
+    ),
+  )
 }
 
 async function browserSeat(browser, origin) {
@@ -158,10 +145,8 @@ test(
   { timeout: 230_000 },
   async (t) => {
     prepare()
-    if (!nativeAudit) {
-      t.after(() => compose(['down', '--volumes'], { project: testProject }))
-      compose(['up', '-d', '--wait'], { project: testProject })
-    }
+    t.after(() => compose(['down', '--volumes'], { project: testProject }))
+    startStack(testProject)
     await ready()
 
     const { registration_shared_secret: secret } = JSON.parse(

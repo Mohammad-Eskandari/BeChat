@@ -105,10 +105,23 @@ export function compose(args, options = {}) {
   return result.stdout
 }
 
+export function startStack(project) {
+  try {
+    compose(['up', '-d', '--wait'], { project })
+  } catch (error) {
+    try {
+      compose(['logs', '--no-color', '--tail=35', 'synapse'], { project })
+    } catch {
+      // Preserve the startup error if Docker cannot retrieve logs.
+    }
+    throw error
+  }
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const action = process.argv[2]
   if (action === 'prepare' || action === 'up') prepare()
-  if (action === 'up') compose(['up', '-d', '--wait'])
+  if (action === 'up') startStack()
   else if (action === 'down') compose(['down'])
   else if (action !== 'prepare') throw new Error('Use prepare, up or down.')
 }
