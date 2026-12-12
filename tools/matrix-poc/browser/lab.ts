@@ -286,7 +286,18 @@ const lab = {
     const event = await current().fetchRoomEvent(roomId, eventId)
     const mapped = current().getEventMapper({ preventReEmit: true })(event)
     await current().decryptEventIfNeeded(mapped)
-    return { type: mapped.getType(), body: mapped.getContent().body as unknown }
+    return {
+      type: mapped.getType(),
+      body: mapped.getContent().body as unknown,
+      failed: mapped.isDecryptionFailure(),
+    }
+  },
+  async checkNetwork() {
+    const response = await fetch('/_matrix/client/versions', {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(5_000),
+    })
+    return response.ok
   },
   retrySync() {
     current().retryImmediately()

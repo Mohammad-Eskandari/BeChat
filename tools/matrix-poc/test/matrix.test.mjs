@@ -89,7 +89,7 @@ function auditRows() {
   const sql = `SELECT json_build_object(
     'users', (SELECT json_agg(name ORDER BY name) FROM users),
     'rooms', (SELECT count(*) FROM rooms),
-    'events', (SELECT json_agg(json::json) FROM event_json)
+    'events', (SELECT json_agg(json_build_object('id', event_id, 'event', json::json)) FROM event_json)
   );`
   return JSON.parse(
     compose(
@@ -293,8 +293,10 @@ test(
       'reconnects after a network interruption and decrypts the missed event',
       async () => {
         await b.context.setOffline(true)
+        await assert.rejects(b.call('checkNetwork'))
         offline = await a.call('send', room, lines.offline)
         await b.context.setOffline(false)
+        assert.equal(await b.call('checkNetwork'), true)
         await b.call('retrySync')
         assert.equal(await b.call('receive', room, offline), lines.offline)
       },
@@ -337,7 +339,33 @@ test(
         assert.deepEqual(await restored.call('decryptFetched', room, first), {
           type: 'm.room.message',
           body: lines.a,
+          failed: false,
         })
+      },
+    )
+
+    await t.test(
+      'rejects a second event with a reused Megolm message index',
+      async () => {
+        const original = await request(eventPath(first), {
+          token: sessionA.access_token,
+        })
+        assert.equal(original.status, 200)
+        const { content } = await original.json()
+        const response = await request(
+          `${roomApi}/send/m.room.encrypted/new-replay-transaction`,
+          {
+            method: 'PUT',
+            token: sessionA.access_token,
+            data: content,
+          },
+        )
+        assert.equal(response.status, 200)
+        const { event_id: replayed } = await response.json()
+        assert.notEqual(replayed, first)
+        const result = await restored.call('decryptFetched', room, replayed)
+        assert.equal(result.failed, true)
+        assert.notEqual(result.body, lines.a)
       },
     )
 
@@ -386,8 +414,8 @@ test(
           assert.ok(!stored.includes(fixture))
         for (const eventId of [first, second, offline, afterRevocation]) {
           const event = audit.events.find(
-            (candidate) => candidate.event_id === eventId,
-          )
+            (candidate) => candidate.id === eventId,
+          )?.event
           assert.equal(event?.type, 'm.room.encrypted')
           assert.equal(event.content.algorithm, 'm.megolm.v1.aes-sha2')
           assert.equal(typeof event.content.ciphertext, 'string')
