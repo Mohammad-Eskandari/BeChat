@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>BeChat backend qualification</title>
+  </head>
+  <body>
+    <main>
+      <h1>BeChat backend qualification</h1>
+      <p>
+        Use a dedicated diagnostic origin and synthetic endpoints. Each run
+        starts only when you choose a test.
+      </p>
+      <p id="approval">No backend endpoint is approved yet.</p>
+      <label for="target">Approved target</label>
+      <select id="target" disabled></select>
+      <div>
+        <button id="baseline" type="button" disabled>Run baseline</button>
+        <button id="reconnect" type="button" disabled>
+          Run after reconnection
+        </button>
+        <button id="cancel" type="button" disabled>Cancel run</button>
+      </div>
+      <p>
+        After the baseline, interrupt the network, restore it, then run the
+        second check.
+      </p>
+      <pre id="result" role="status" aria-live="polite"></pre>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
