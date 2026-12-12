@@ -32,6 +32,16 @@ Open Settings → Authentication demo, or use `/auth-demo` in the root build and
 
 The backend checker is a development-only entry with an empty approval registry. Its tests use synthetic adapters and replace fetch locally to verify a fixed no-credentials request, bounded timing, error classification, and an independent reconnect run. Use the [checker procedure](BACKEND_QUALIFICATION.md#isolated-checker-contract) only for owner-approved eligible origins.
 
+The Cloudflare transport package uses Wrangler's local Workerd harness, a real D1 migration and loopback HTTP and WebSocket requests. Run it independently of the frontend.
+
+```sh
+npm --prefix tools/cloudflare-poc ci
+npm --prefix tools/cloudflare-poc run typecheck
+npm --prefix tools/cloudflare-poc test
+```
+
+The five tests verify unauthorized requests and socket upgrades, the single-room fixed-payload contract, concurrent duplicate and conflicting writes, live delivery to both seats, abrupt socket loss with object eviction and replay, and bounded history pagination. A separate manual run wrote an HTTP 201 fixture as one seat and read the row as the second seat after restarting Wrangler from persisted D1 state. These checks cover transport only. Hosted quotas and hibernation behavior, production authentication, encryption, and iPhone backend connectivity require separate verification. [Local reproduction](../tools/cloudflare-poc/README.md)
+
 ## Physical device checks
 
 The owner reported **22/22 passes** for the listed frontend checks on v0.1.1 across both physical iPhones. Playwright coverage is separate. Cross-version updates, backend eligibility and backend connectivity remain unverified. [Physical iPhone evidence](IPHONE_TESTING.md) · [Playwright browser coverage](https://playwright.dev/docs/browsers)

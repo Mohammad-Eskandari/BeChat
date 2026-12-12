@@ -12,9 +12,10 @@ The built-in image generator produced the source contact sheet. The individual W
 
 - Accept the owner-reported 22/22 frontend passes across both iPhones for the tested v0.1.1 conditions. Track real backend connectivity, provider eligibility, and cross-version PWA updates independently.
 - Keep the public GitHub Pages build on v0.1.1. Add a route-local, fictional auth preview on develop with no editable credential fields. Keep design, data, and transport separate from any production identity system.
-- Keep the synthetic checker outside published builds with no preapproved targets. Review an existing owner-operated host first. Retain Cloudflare Workers Free and D1 as a conditional, text-only hosted alternative.
+- Keep the synthetic checker outside published builds with no preapproved targets. The owner confirmed no host or domain is available. Qualify managed Cloudflare Workers Free, D1 Free, and SQLite Durable Objects first for text transport, then Firebase Spark. Sustain zero cost without enabling billing. Keep managed Matrix open if a provider offers a private eligible homeserver on a sustainable free plan. [Backend qualification](BACKEND_QUALIFICATION.md)
+- Keep the Wrangler test package local and outside both frontend builds. Use D1 for canonical history and duplicate detection, and a single SQLite-backed Durable Object for ordered, best-effort socket broadcasts. Recover missed fixtures from paginated history. The tests establish transport behavior only. [Local experiment](../tools/cloudflare-poc/README.md)
 - Prefer passkey-based enrollment and server-revocable sessions with two immutable authorization seats. Choose the auth library and RP origin after the host is qualified.
-- Evaluate Matrix as a coherent browser E2EE stack for a later isolated trial. Preserve the provider-neutral policy and datastore design until the stack is approved. Keep real messaging disabled.
+- Evaluate Matrix as a coherent browser E2EE stack when an eligible host is available. There is no qualified browser E2EE integration for the custom Cloudflare or Firebase transport. Preserve the provider-neutral policy and datastore design until a stack is approved. Keep real messaging disabled.
 
 ### v0.1.1
 
