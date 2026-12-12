@@ -105,28 +105,31 @@ function Notices() {
         <div className="notice">
           <span role={status.endsWith('error') ? 'alert' : 'status'}>
             {status === 'update' && t.updateReady}
+            {status === 'updating' && t.updating}
             {status === 'ready' && t.offlineReady}
             {status === 'registration-error' && t.workerError}
             {status === 'update-error' && t.updateError}
           </span>
-          <div className="notice-actions">
-            {(status === 'update' || status === 'update-error') && (
+          {status !== 'updating' && (
+            <div className="notice-actions">
+              {(status === 'update' || status === 'update-error') && (
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={activatePwaUpdate}
+                >
+                  {t.reload}
+                </button>
+              )}
               <button
                 type="button"
                 className="text-button"
-                onClick={() => void activatePwaUpdate()}
+                onClick={dismissPwaStatus}
               >
-                {t.reload}
+                {status === 'update' ? t.later : t.close}
               </button>
-            )}
-            <button
-              type="button"
-              className="text-button"
-              onClick={dismissPwaStatus}
-            >
-              {status === 'update' ? t.later : t.close}
-            </button>
-          </div>
+            </div>
+          )}
         </div>
       )}
     </div>

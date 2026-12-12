@@ -20,7 +20,7 @@ $env:BECHAT_CHROMIUM_CHANNEL = 'msedge'
 npm run test:e2e
 ```
 
-Vitest covers routes, theme and language switching, calendar calculations, repository behavior, persistence, and fallback on storage denial. Playwright runs the built output on desktop Chromium and an iPhone-sized WebKit context. It covers chat interactions, layout direction and overflow, settings and date persistence, call availability, the manifest and icon details, and offline navigation and composition.
+Vitest covers routes, theme and language switching, calendar calculations, repository behavior, persistence, and fallback on storage denial. Playwright runs the built output on desktop Chromium and an iPhone-sized WebKit context. It covers chat interactions, layout direction and overflow, settings and date persistence, call availability, manifest and icon details, offline navigation and composition, and confirmation of an actual service-worker revision before reload.
 
 ## Physical device checks
 

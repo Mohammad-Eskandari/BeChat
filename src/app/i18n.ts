@@ -24,6 +24,7 @@ const en = {
   close: 'Close',
   later: 'Later',
   reload: 'Update and reload',
+  updating: 'Applying the update…',
   updateReady:
     'An update is available. Reloading clears this session’s demo conversation.',
   offlineReady: 'BeChat is ready to open offline.',
@@ -152,6 +153,7 @@ const fa: Record<keyof typeof en, string> = {
   close: 'بستن',
   later: 'بعداً',
   reload: 'به‌روزرسانی و بارگذاری',
+  updating: 'در حال به‌روزرسانی…',
   updateReady:
     'نسخهٔ جدیدی آماده است. با بارگذاری دوباره، گفت‌وگوی نمایشی این نشست پاک می‌شود.',
   offlineReady: 'بی‌چت آمادهٔ استفادهٔ آفلاین است.',
