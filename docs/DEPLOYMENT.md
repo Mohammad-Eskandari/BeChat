@@ -35,3 +35,5 @@ Open the displayed loopback URL. The static server deliberately leaves unknown s
 GitHub Pages hosts a static public demo. Account, authorization, media, and backend endpoints require separate qualification. [Backend qualification](BACKEND_QUALIFICATION.md) · [Physical iPhone checklist](IPHONE_TESTING.md)
 
 The owner reported that v0.1.1 passed the listed frontend checks on both physical iPhones over the tested Iranian connections. That evidence covers the Pages deployment only. The backend checker in `tools/backend-check/` is a separate development entry and is excluded from the Pages artifact.
+
+The proposed private backend uses its own origin, with HTTPS termination and all application services on the personal Linux host. The public-IP GPU host acts only as the TCP gateway. Host access and network qualification require owner approval. [Self-hosted Matrix proposal](MATRIX_DEPLOYMENT.md)

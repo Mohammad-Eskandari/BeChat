@@ -14,4 +14,4 @@
 | 0.9.0   | Production preparation and security review                          |
 | 1.0.0   | First production-ready release                                      |
 
-The [product specification](PRODUCT_SPEC.md) is the requirements inventory. The owner reported 22/22 physical iPhone and frontend checks passed for v0.1.1. Complete [backend qualification](BACKEND_QUALIFICATION.md) before integrating a real backend, and track [cross-version PWA updates](IPHONE_TESTING.md#update-test) separately. Apply the [security gates](SECURITY.md) before introducing real data. The v0.2.0 preparation work on develop is a demonstration and design checkpoint.
+The [product specification](PRODUCT_SPEC.md) is the requirements inventory. The owner reported 22/22 physical iPhone and frontend checks passed for v0.1.1. Qualify the [proposed self-hosted Matrix backend](MATRIX_DEPLOYMENT.md) before backend integration, and track [cross-version PWA updates](IPHONE_TESTING.md#update-test) separately. Apply the [security gates](SECURITY.md) before introducing real data. The v0.2.0 preparation work on develop is a demonstration and design checkpoint.

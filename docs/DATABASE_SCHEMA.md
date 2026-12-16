@@ -1,6 +1,8 @@
 # Provider-neutral database design
 
-Status **logical design only**. Apply the invariants with transactions, constraints, and authorization native to the eventual provider. No migration or database has been provisioned. The schema describes storage and policy contracts. A selected protocol stack such as a Matrix homeserver may supply its own equivalent physical schema and transport.
+Status **logical design only**. Apply the invariants with transactions, constraints, and authorization native to the eventual provider. The production database remains unprovisioned. The schema describes storage and policy contracts. A selected protocol stack such as a Matrix homeserver may supply its own equivalent physical schema and transport.
+
+For self-hosted Matrix, Synapse owns its PostgreSQL schema, migrations, room history, device registry and key backup. Use supported Matrix and Synapse APIs rather than adding app tables, triggers or foreign keys to Synapse's internal schema. Keep future application-owned relationship data in a separate schema or database with its own authorization. [Matrix adapter design](MATRIX_CHAT_ADAPTER.md) · [Matrix backup and recovery](MATRIX_DEPLOYMENT.md#backup-service-recovery-and-updates)
 
 ## Cardinality and trust boundary
 

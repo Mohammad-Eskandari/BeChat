@@ -42,6 +42,12 @@ npm --prefix tools/cloudflare-poc test
 
 The five tests verify unauthorized requests and socket upgrades, the single-room fixed-payload contract, concurrent duplicate and conflicting writes, live delivery to both seats, abrupt socket loss with object eviction and replay, and bounded history pagination. A separate manual run wrote an HTTP 201 fixture as one seat and read the row as the second seat after restarting Wrangler from persisted D1 state. These checks cover transport only. Hosted quotas and hibernation behavior, production authentication, encryption, and iPhone backend connectivity require separate verification. [Local reproduction](../tools/cloudflare-poc/README.md)
 
+### Matrix and deployment templates
+
+The loopback-only Matrix lab checks two fictional identities on Chromium and WebKit. Install its separate lockfile and browser tools with the [lab commands](../tools/matrix-poc/README.md). Its eight scenarios cover account and room access, SAS verification, both directions of encrypted text and transaction retry, long-poll reconnect, key-backup recovery, same-event processing and rejection of copied ciphertext under a different event identity, device revocation and key rotation, and inspection of PostgreSQL event storage.
+
+The December 16 CI run passed all eight scenarios on both browsers. It also passed the TLS passthrough smoke test, which verifies that the personal-host fixture serves HTTPS through the gateway and that internal and provisioning routes stay blocked. The local Windows Docker engine was unavailable, so these checks ran on GitHub's isolated Linux runners. The replay case passes at the lab's plaintext presentation boundary. Production qualification still requires complete ratchet-index-level replay handling. [Matrix CI results](https://github.com/Mohammad-Eskandari/BeChat/actions/runs/49739284663) · [Replay investigation](SECURITY.md#matrix-lab-replay-investigation)
+
 ## Physical device checks
 
 The owner reported **22/22 passes** for the listed frontend checks on v0.1.1 across both physical iPhones. Playwright coverage is separate. Cross-version updates, backend eligibility and backend connectivity remain unverified. [Physical iPhone evidence](IPHONE_TESTING.md) · [Playwright browser coverage](https://playwright.dev/docs/browsers)
