@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
 import { compose, prepare, startStack } from '../scripts/stack.mjs'
+import { verifyReplayStore } from './replay-store.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const synapse = 'http://127.0.0.1:8418'
@@ -178,6 +179,11 @@ test(
     const browser = await engine.launch({ channel })
     t.after(() => browser.close())
     const origin = 'http://127.0.0.1:8419'
+    await t.test(
+      'qualifies the lab fingerprint store under concurrency, reload, restart, loss and invalid schema',
+      { timeout: 50_000 },
+      () => verifyReplayStore(engine, channel, origin),
+    )
     const [a, b] = await Promise.all([
       browserSeat(browser, origin),
       browserSeat(browser, origin),
