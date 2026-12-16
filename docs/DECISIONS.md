@@ -17,6 +17,7 @@ The built-in image generator produced the source contact sheet. The individual W
 - Prefer passkey-based enrollment and server-revocable sessions with two immutable authorization seats. Choose the auth library and RP origin after the host is qualified.
 - Validate the Matrix SDK's browser E2EE against an isolated Synapse and PostgreSQL stack. Preserve the provider-neutral application boundary and the public prototype. Keep real messaging disabled until the production server policy, deployment, iPhone and security review gates pass. [Matrix adapter design](MATRIX_CHAT_ADAPTER.md)
 - Use a lab-only presentation guard for byte-identical ciphertext. The pinned SDK accepted repeat ciphertext under a different event identity in the earlier lab. Full ratchet-index-level replay handling remains a production security gate. [Replay investigation](SECURITY.md#matrix-lab-replay-investigation)
+- Keep the tested dependency chain for fictional data pending a supported upstream replay fix. JS 45.3.0 and WASM 19.3.0 still leave the authenticated index gap in reviewed source. Treat recovery of historical keys and recovery of replay state as separate properties. [Upstream replay qualification](MATRIX_REPLAY_QUALIFICATION.md)
 
 ### v0.1.1
 
