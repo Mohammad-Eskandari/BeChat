@@ -7,7 +7,12 @@ import {
   SyncState,
   Visibility,
 } from 'matrix-js-sdk'
-import type { IEvent, LoginResponse, MatrixClient } from 'matrix-js-sdk'
+import type {
+  IEvent,
+  LoginResponse,
+  MatrixClient,
+  MatrixEvent,
+} from 'matrix-js-sdk'
 import {
   CryptoEvent,
   OnlySignedDevicesIsolationMode,
@@ -19,6 +24,7 @@ import type {
 } from 'matrix-js-sdk/lib/crypto-api/index.js'
 import type { AuthDict } from 'matrix-js-sdk/lib/interactive-auth.js'
 import { VerificationMethod } from 'matrix-js-sdk/lib/types.js'
+import { openReplayGuard } from './replay-guard'
 
 type Seat = 'bechat_a' | 'bechat_b'
 type Session = Pick<LoginResponse, 'user_id' | 'device_id' | 'access_token'>
@@ -33,6 +39,7 @@ let key: Uint8Array<ArrayBuffer> | undefined
 let verification: VerificationRequest | undefined
 let verificationRun: Promise<void> | undefined
 let verificationError: unknown
+let replayGuard: Awaited<ReturnType<typeof openReplayGuard>> | undefined
 
 function current() {
   if (!client) throw new Error('No synthetic session is active.')
@@ -120,6 +127,7 @@ async function start(session: Session, restoredKey?: number[]) {
     useIndexedDB: true,
     cryptoDatabasePrefix: `bechat-lab-${session.device_id}`,
   })
+  replayGuard = await openReplayGuard(session.device_id)
   client.on(CryptoEvent.VerificationRequestReceived, (request) => {
     verification = request
   })
@@ -130,15 +138,34 @@ async function start(session: Session, restoredKey?: number[]) {
   })
 }
 
+async function present(event: MatrixEvent) {
+  const encryptedText =
+    event.isEncrypted() &&
+    event.getType() === EventType.RoomMessage &&
+    event.getContent().msgtype === MsgType.Text
+  if (encryptedText) {
+    if (!replayGuard) throw new Error('The replay guard is unavailable.')
+    if (!(await replayGuard.accept(event))) {
+      return {
+        type: EventType.RoomMessageEncrypted,
+        body: undefined,
+        failed: true,
+        reason: 'ciphertext_replay',
+      }
+    }
+  }
+  return {
+    type: event.getType(),
+    body: encryptedText ? (event.getContent().body as unknown) : undefined,
+    failed: event.isDecryptionFailure(),
+    reason: event.decryptionFailureReason,
+  }
+}
+
 async function decryptWire(event: Partial<IEvent>) {
   const mapped = current().getEventMapper({ preventReEmit: true })(event)
   await current().decryptEventIfNeeded(mapped)
-  return {
-    type: mapped.getType(),
-    body: mapped.getContent().body as unknown,
-    failed: mapped.isDecryptionFailure(),
-    reason: mapped.decryptionFailureReason,
-  }
+  return present(mapped)
 }
 
 const lab = {
@@ -164,6 +191,8 @@ const lab = {
   stop() {
     client?.stopClient()
     client = undefined
+    replayGuard?.close()
+    replayGuard = undefined
     key = undefined
     verification = undefined
     previousVerifier = undefined
@@ -286,7 +315,7 @@ const lab = {
       .event_id
   },
   async receive(roomId: string, eventId: string) {
-    return eventually('decrypted fixture event', () => {
+    return eventually('decrypted fixture event', async () => {
       const event = current().getRoom(roomId)?.findEventById(eventId)
       const content = event?.getContent()
       if (
@@ -295,7 +324,7 @@ const lab = {
         content?.msgtype === MsgType.Text &&
         typeof content.body === 'string'
       )
-        return content.body
+        return (await present(event)).body
     })
   },
   async decryptFetched(roomId: string, eventId: string) {

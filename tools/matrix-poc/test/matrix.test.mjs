@@ -346,7 +346,7 @@ test(
     )
 
     await t.test(
-      'rejects a second event with a reused Megolm message index',
+      'accepts same-event decryption and withholds copied ciphertext under a different event identity',
       async () => {
         const original = await request(eventPath(first), {
           token: sessionA.access_token,
@@ -358,22 +358,27 @@ test(
           lines.a,
           'Replay requires the same device to have successfully decrypted the original',
         )
-        const { content } = await original.json()
-        const response = await request(
-          `${roomApi}/send/m.room.encrypted/new-replay-transaction`,
+        const originalEvent = await original.json()
+        assert.deepEqual(
+          await restored.call('decryptWire', originalEvent),
+          known,
+        )
+        assert.deepEqual(
+          await restored.call('decryptWire', {
+            ...originalEvent,
+            event_id: '$lab-replay-fixture',
+          }),
           {
-            method: 'PUT',
-            token: sessionA.access_token,
-            data: content,
+            type: 'm.room.encrypted',
+            body: undefined,
+            failed: true,
+            reason: 'ciphertext_replay',
           },
         )
-        assert.equal(response.status, 200)
-        const { event_id: replayed } = await response.json()
-        assert.notEqual(replayed, first)
-        const result = await restored.call('decryptFetched', room, replayed)
-        assert.equal(result.failed, true)
-        assert.equal(result.reason, 'UNKNOWN_ERROR')
-        assert.notEqual(result.body, lines.a)
+        assert.deepEqual(
+          await restored.call('decryptWire', originalEvent),
+          known,
+        )
       },
     )
 
