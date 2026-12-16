@@ -1,0 +1,18 @@
+# Include inside Nginx's top-level stream context. Replace both example IPs.
+# Pin the listener to the gateway address that receives the public TCP traffic.
+server {
+    listen 192.0.2.10:443;
+    proxy_pass 192.0.2.20:8443;
+    proxy_connect_timeout 5s;
+    proxy_timeout 120s;
+    proxy_protocol on;
+}
+
+# Optional for HTTP-01 only. Qualify port 80 and the personal host's
+# challenge listener separately. This route carries HTTP without PROXY headers.
+# server {
+#     listen 192.0.2.10:80;
+#     proxy_pass 192.0.2.20:8080;
+#     proxy_connect_timeout 5s;
+#     proxy_timeout 15s;
+# }

@@ -1,0 +1,11 @@
+# Optional HTTP-01 webroot on the personal host. Replace the LAN address.
+# Limit TCP 8080 to the gateway's LAN source address at the host firewall.
+server {
+    listen 192.0.2.20:8080;
+    server_name replace-me.example.invalid;
+    root /srv/bechat/acme;
+    access_log off;
+
+    location ^~ /.well-known/acme-challenge/ { try_files $uri =404; }
+    location / { return 404; }
+}

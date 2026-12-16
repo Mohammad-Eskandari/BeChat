@@ -1,6 +1,8 @@
-# Synthetic-only virtual host. Use a distinct approved host without application cookies.
+# Personal host only. Use a distinct approved origin without application cookies.
 server {
-    listen 443 ssl;
+    listen 192.0.2.20:8443 ssl proxy_protocol;
+    set_real_ip_from 192.0.2.11;
+    real_ip_header proxy_protocol;
     server_name qualifier.example.invalid;
     ssl_certificate /etc/bechat/qualification-tls/fullchain.pem;
     ssl_certificate_key /etc/bechat/qualification-tls/privkey.pem;

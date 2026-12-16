@@ -34,7 +34,7 @@ services:
     environment:
       SYNAPSE_CONFIG_PATH: /config/homeserver.yaml
     ports:
-      # Use the approved WireGuard interface IP instead only for layout A.
+      # Only the HTTPS service on the personal host reaches Synapse.
       - '127.0.0.1:8008:8008'
     volumes:
       - synapse:/data
